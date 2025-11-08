@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holy Cross English School - Exclancence in Education</title>
+    <!-- Import Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Global Styles and Reset */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fff;
+            color: #1F2937; /* Dark Gray */
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            transition: color 0.3s, background-color 0.3s;
+        }
+
+        /* Utilities and Layout */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem; /* px-4 */
+        }
+
+        .section-padding {
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+        }
+
+        /* --- Header and Navigation --- */
+        .header-main {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: #fff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 5rem; /* h-20 */
+        }
+
+        /* Logo/Branding */
+        .logo-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            height: 2rem;
+            width: 2rem;
+            color: #1D4ED8; /* primary-blue */
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #111827;
+            letter-spacing: -0.025em;
+        }
+
+        /* Desktop Navigation (Hidden on Mobile) */
+        .desktop-nav {
+            display: none; 
+        }
+
+        .desktop-nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .desktop-nav-links a {
+            color: #4B5563;
+            font-weight: 500;
+        }
+
+        .desktop-nav-links a:hover {
+            color: #1D4ED8;
+        }
+        
+        /* Primary Button Style (Enroll Now) */
+        .btn-primary {
+            padding: 0.5rem 1rem;
+            background-color: #1D4ED8;
+            color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background-color: #1E40AF; /* Darker Blue */
+        }
+
+        /* Mobile Menu Button */
+        #mobile-menu-button {
+            display: block;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            color: #4B5563;
+        }
+
+        #mobile-menu-button:hover {
+            background-color: #F3F4F6;
+        }
+
+        /* Mobile Menu Links */
+        #mobile-menu {
+            border-top: 1px solid #E5E7EB;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+
+        #mobile-menu a {
+            display: block;
+            padding: 0.5rem 0.75rem;
+            color: #374151;
+            border-radius: 0.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        #mobile-menu a:hover {
+            background-color: #F3F4F6;
+        }
+
+        .mobile-enroll-btn {
+            text-align: center;
+            margin-top: 0.5rem;
+            display: block;
+            padding: 0.5rem 0.75rem;
+            background-color: #1D4ED8;
+            color: white;
+            border-radius: 0.5rem;
+        }
+
+        /* --- Hero Section --- */
+        #home {
+            background-color: #F3F4F6; /* secondary-gray */
+            padding-top: 4rem;
+            padding-bottom: 5rem;
+            overflow: hidden;
+        }
+
+        .hero-text-col {
+            text-align: center;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        .hero-text h1 {
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 800;
+            line-height: 1.1;
+            margin-top: 1rem;
+            color: #111827;
+            letter-spacing: -0.05em;
+        }
+
+        .hero-text h1 span {
+            display: block;
+            color: #1D4ED8;
+        }
+
+        .hero-text p {
+            margin-top: 0.75rem;
+            color: #6B7280;
+            font-size: 1rem;
+        }
+
+        .hero-actions {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .hero-actions-item {
+            border-radius: 0.375rem;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 20rem; /* Constrain button width on mobile */
+        }
+        
+        .btn-large-primary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 2rem;
+            border: 1px solid transparent;
+            font-size: 1.125rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            color: white;
+            background-color: #1D4ED8;
+            width: 100%;
+        }
+        
+        .btn-large-secondary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 2rem;
+            border: 1px solid #D1D5DB;
+            font-size: 1.125rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            color: #1D4ED8;
+            background-color: white;
+            width: 100%;
+        }
+
+        .btn-large-primary:hover {
+            background-color: #1E40AF;
+        }
+        .btn-large-secondary:hover {
+            background-color: #F9FAFB;
+        }
+
+        .hero-image-wrapper {
+            margin-top: 3rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* --- Generic Section Header Styles --- */
+        .section-header {
+            text-align: center;
+        }
+
+        .section-header h2 {
+            color: #1D4ED8;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+            margin: 0;
+        }
+
+        .section-header .section-title {
+            margin-top: 0.5rem;
+            font-size: 2.25rem;
+            line-height: 1.1;
+            font-weight: 800;
+            color: #111827;
+        }
+
+        .section-header .section-subtitle {
+            margin-top: 1rem;
+            font-size: 1.25rem;
+            color: #6B7280;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- About Section (Value Cards) --- */
+        .value-cards-grid {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .value-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1.5rem;
+            background-color: #F3F4F6;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s;
+        }
+
+        .value-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .value-card svg {
+            height: 2.5rem;
+            width: 2.5rem;
+            color: #1D4ED8;
+            margin-bottom: 1rem;
+        }
+
+        .value-card dt {
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: #111827;
+        }
+
+        .value-card dd {
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            color: #6B7280;
+        }
+        
+        /* --- Academics Section (Program Cards) --- */
+        #academics {
+            background-color: #F3F4F6;
+        }
+
+        .program-cards-grid {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .program-card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-top-width: 4px;
+            border-top-style: solid;
+        }
+
+        .program-card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.75rem;
+        }
+
+        .program-card-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            color: #6B7280;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .program-card-list li {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .program-card-list li svg {
+            height: 1.25rem;
+            width: 1.25rem;
+            margin-right: 0.5rem;
+            color: #10B981; /* Green checkmark */
+        }
+
+        .program-card:nth-child(1) { border-top-color: #1D4ED8; }
+        .program-card:nth-child(2) { border-top-color: #4F46E5; } /* indigo-500 */
+        .program-card:nth-child(3) { border-top-color: #9333EA; } /* purple-500 */
+
+
+        /* --- Events Section (News Cards) --- */
+        .event-cards-grid {
+            margin-top: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .event-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: box-shadow 0.3s;
+        }
+
+        .event-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+        }
+
+        .event-content {
+            padding: 1.5rem;
+        }
+
+        .event-content .event-date {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #1D4ED8;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .event-content h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .event-content .event-desc {
+            color: #4B5563;
+            font-size: 0.875rem;
+        }
+        
+        .all-news-link {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* --- Contact/CTA Section --- */
+        #contact {
+            background-color: #1D4ED8;
+            padding-top: 5rem;
+            padding-bottom: 5rem;
+            text-align: center;
+        }
+
+        #contact h2 {
+            font-size: 1.875rem;
+            font-weight: 800;
+            color: white;
+            margin: 0;
+        }
+
+        #contact p {
+            margin-top: 1rem;
+            font-size: 1.25rem;
+            color: #BFDBFE; /* Blue-200 */
+            margin-left: auto;
+            margin-right: auto;
+            max-width: 48rem;
+        }
+
+        #contact a {
+            margin-top: 2rem;
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2.5rem;
+            border: none;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 0.5rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            color: #1D4ED8;
+            background-color: white;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        #contact a:hover {
+            background-color: #F3F4F6;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #1F2937; /* Gray-900 */
+            color: white;
+            padding-top: 3rem;
+            padding-bottom: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-grid h5 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1D4ED8;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-grid .sub-heading {
+            color: white;
+            font-size: 1.125rem;
+        }
+
+        .footer-grid p,
+        .footer-grid ul a {
+            color: #9CA3AF; /* Gray-400 */
+            font-size: 0.875rem;
+        }
+
+        .footer-grid ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .footer-grid ul a:hover {
+            color: #1D4ED8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom {
+            margin-top: 2.5rem;
+            padding-top: 2rem;
+            border-top: 1px solid #4B5563; /* Gray-700 */
+            text-align: center;
+            font-size: 0.875rem;
+            color: #9CA3AF;
+        }
+
+        /* --- Media Queries (Responsiveness) --- */
+
+        /* Small devices (sm, 640px and up) */
+        @media (min-width: 640px) {
+            .container {
+                padding-left: 1.5rem; /* sm:px-6 */
+                padding-right: 1.5rem;
+            }
+            .hero-text-col {
+                max-width: 48rem;
+            }
+
+            .hero-text h1 {
+                font-size: 3.75rem; /* sm:text-6xl */
+            }
+
+            .hero-text p {
+                margin-top: 1.25rem;
+                font-size: 1.25rem; /* sm:text-xl */
+            }
+
+            .hero-actions {
+                flex-direction: row;
+                justify-content: center;
+                gap: 0.75rem;
+            }
+
+            .hero-actions-item {
+                max-width: none;
+                width: auto;
+            }
+        }
+
+        /* Medium devices (md, 768px and up) */
+        @media (min-width: 768px) {
+            /* Desktop Navigation ON */
+            #mobile-menu-button,
+            #mobile-menu {
+                display: none !important;
+            }
+            .desktop-nav {
+                display: block;
+            }
+
+            /* Hero alignment */
+            .hero-text-col {
+                text-align: left;
+                margin: 0;
+                max-width: 48rem;
+            }
+
+            .hero-actions {
+                justify-content: flex-start;
+            }
+
+            /* Grids for Cards */
+            .value-cards-grid {
+                flex-direction: row;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+            
+            .program-cards-grid {
+                flex-direction: row;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+
+            .event-cards-grid {
+                flex-direction: row;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Large devices (lg, 1024px and up) */
+        @media (min-width: 1024px) {
+            .container {
+                padding-left: 2rem; /* lg:px-8 */
+                padding-right: 2rem;
+            }
+
+            /* Hero two-column layout */
+            .hero-main-content {
+                display: grid;
+                grid-template-columns: repeat(12, 1fr);
+                gap: 2rem;
+                align-items: center;
+            }
+
+            .hero-text-col {
+                grid-column: span 6 / span 6;
+                text-align: left;
+            }
+
+            .hero-image-col {
+                grid-column: span 6 / span 6;
+                margin-top: 0;
+            }
+
+            /* Events Grid (3 columns) */
+            .event-cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Extra Large devices (xl, 1280px and up) */
+        @media (min-width: 1280px) {
+             .hero-text h1 {
+                font-size: 4.5rem; /* xl:text-7xl */
+            }
+             .hero-text p {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-sans bg-white text-gray-800">
+
+    <!-- Header and Navigation -->
+    <header class="header-main">
+        <div class="container">
+            <div class="header-content">
+                <!-- Logo/Branding -->
+                <a href="#home" class="logo-link">
+                    <svg class="logo-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l-9 5 9 5 9-5-9-5zm0 0v-5m0 0v5m0 0v5"/>
+                    </svg>
+                    <span class="logo-text">Elite Academy</span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="desktop-nav">
+                    <div class="desktop-nav-links">
+                        <a href="#home">Home</a>
+                        <a href="#about">About Us</a>
+                        <a href="#academics">Academics</a>
+                        <a href="#events">Events</a>
+                        <a href="#contact" class="btn-primary">Enroll Now</a>
+                    </div>
+                </nav>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <button id="mobile-menu-button" aria-label="Toggle Menu">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden">
+            <div class="container">
+                <a href="#home" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Home</a>
+                <a href="#about" onclick="document.getElementById('mobile-menu').classList.add('hidden')">About Us</a>
+                <a href="#academics" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Academics</a>
+                <a href="#events" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Events</a>
+                <a href="#contact" onclick="document.getElementById('mobile-menu').classList.add('hidden')" class="mobile-enroll-btn">Enroll Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home">
+            <div class="container">
+                <div class="hero-main-content">
+                    <!-- Text Content -->
+                    <div class="hero-text-col">
+                        <div class="hero-text">
+                            <h1>
+                                Future-Ready Education
+                                <span>Starts Here.</span>
+                            </h1>
+                            <p>
+                                Empowering students with knowledge, critical thinking, and a passion for lifelong learning in a supportive environment.
+                            </p>
+                        </div>
+                        <div class="hero-actions">
+                            <div class="hero-actions-item">
+                                <a href="#academics" class="btn-large-primary">
+                                    Explore Programs
+                                </a>
+                            </div>
+                            <div class="hero-actions-item">
+                                <a href="#contact" class="btn-large-secondary">
+                                    Take a Tour
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Image Content -->
+                    <div class="hero-image-col">
+                        <div class="hero-image-wrapper">
+                            <img src="https://placehold.co/1200x800/2563EB/ffffff?text=Inspiring+Learning+Environment" alt="Students learning in a modern classroom">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Mission</h2>
+                    <p class="section-title">A Commitment to Holistic Growth</p>
+                    <p class="section-subtitle">
+                        Elite Academy is dedicated to nurturing well-rounded individuals. We blend academic rigor with character development, ensuring every student leaves prepared not just for university, but for life.
+                    </p>
+                </div>
+
+                <div class="value-cards-grid">
+                    <!-- Value 1 -->
+                    <div class="value-card">
+                        <svg viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <dt>Academic Excellence</dt>
+                        <dd>
+                            We provide a challenging curriculum designed to foster critical thinking and intellectual curiosity.
+                        </dd>
+                    </div>
+                    <!-- Value 2 -->
+                    <div class="value-card">
+                        <svg viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-3m-6 3h-5v-3m-6 3H2v-3m15-4v-5m-6 5v-5m-6 5v-5m12 0h-5v-5m-6 5v-5m-6 5v-5m12 10v-3m-6 3v-3m-6 3v-3"/>
+                        </svg>
+                        <dt>Global Citizenship</dt>
+                        <dd>
+                            Our programs emphasize cultural understanding and social responsibility to prepare global leaders.
+                        </dd>
+                    </div>
+                    <!-- Value 3 -->
+                    <div class="value-card">
+                        <svg viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                        </svg>
+                        <dt>Supportive Community</dt>
+                        <dd>
+                            A welcoming and safe environment where students, parents, and teachers collaborate for success.
+                        </dd>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academics Section -->
+        <section id="academics" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Programs</h2>
+                    <p class="section-title">Our Learning Pathways</p>
+                    <p class="section-subtitle">
+                        We offer tailored programs from early years to college preparation, focusing on innovation and personalized learning.
+                    </p>
+                </div>
+
+                <div class="program-cards-grid">
+                    <!-- Program Card 1 -->
+                    <div class="program-card">
+                        <h3>Primary Years (K-5)</h3>
+                        <p>
+                            A foundation in literacy, numeracy, and essential social skills through inquiry-based learning.
+                        </p>
+                        <ul class="program-card-list">
+                            <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 13.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>Creative Arts Focus</li>
+                            <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 13.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>Outdoor Play & Learning</li>
+                        </ul>
+                    </div>
+                    <!-- Program Card 2 -->
+                    <div class="program-card">
+                        <h3>Secondary School (6-12)</h3>
+                        <p>
+                            Advanced subjects, career guidance, and leadership development for higher education.
+                        </p>
+                        <ul class="program-card-list">
+                            <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 13.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>AP and Honors Courses</li>
+                            <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 13.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>STEM and Robotics Labs</li>
+                        </ul>
+                    </div>
+                    <!-- Program Card 3 -->
+                    <div class="program-card">
+                        <h3>Extracurriculars</h3>
+                        <p>
+                            Diverse clubs and activities to explore talents and build teamwork outside the classroom.
+                        </p>
+                        <ul class="program-card-list">
+                            <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 13.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>Debate & Model UN</li>
+                            <li><svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 13.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg>Varsity Athletics</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Events/News Section -->
+        <section id="events" class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>What's Happening</h2>
+                    <p class="section-title">Latest News & School Events</p>
+                </div>
+
+                <div class="event-cards-grid">
+                    <!-- Event Card 1 -->
+                    <div class="event-card">
+                        <img src="https://placehold.co/600x400/1D4ED8/ffffff?text=Science+Fair" alt="Image of a science fair project">
+                        <div class="event-content">
+                            <p class="event-date">Oct 25, 2025</p>
+                            <h4>Annual Science & Tech Fair</h4>
+                            <p class="event-desc">
+                                Students showcased innovative projects in robotics and environmental science. A huge success!
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Event Card 2 -->
+                    <div class="event-card">
+                        <img src="https://placehold.co/600x400/9333EA/ffffff?text=Athletics+Day" alt="Image of a sports field">
+                        <div class="event-content">
+                            <p class="event-date">Nov 10, 2025</p>
+                            <h4>Varsity Football Championship</h4>
+                            <p class="event-desc">
+                                Our team secured the regional championship title in a thrilling final match this Saturday.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Event Card 3 -->
+                    <div class="event-card">
+                        <img src="https://placehold.co/600x400/059669/ffffff?text=Parent+Workshop" alt="Image of parents meeting with teachers">
+                        <div class="event-content">
+                            <p class="event-date">Nov 15, 2025</p>
+                            <h4>Parent-Teacher Orientation</h4>
+                            <p class="event-desc">
+                                Join us for our next workshop on supporting students' digital learning at home.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="all-news-link">
+                    <a href="#" class="btn-large-primary" style="width: auto; padding: 0.75rem 1.5rem; display: inline-flex;">
+                        View All News
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section / CTA -->
+        <section id="contact">
+            <div class="container">
+                <h2>
+                    Ready to Join the Elite Academy Family?
+                </h2>
+                <p>
+                    Schedule a visit, request a prospectus, or begin your application today.
+                </p>
+                <a href="mailto:admissions@eliteacademy.edu">
+                    Contact Admissions
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: School Info -->
+                <div>
+                    <h5 class="text-xl font-bold">Elite Academy</h5>
+                    <p>123 School Lane, City, State 12345</p>
+                    <p style="margin-top: 0.25rem;">Phone: (555) 123-4567</p>
+                    <p style="margin-top: 0.25rem;">Email: info@eliteacademy.edu</p>
+                </div>
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h5 class="sub-heading">Quick Links</h5>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#academics">Academics</a></li>
+                        <li><a href="#events">School Calendar</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <!-- Column 3: Resources -->
+                <div>
+                    <h5 class="sub-heading">Resources</h5>
+                    <ul>
+                        <li><a href="#">Parent Portal</a></li>
+                        <li><a href="#">Admissions Policy</a></li>
+                        <li><a href="#">Faculty Directory</a></li>
+                    </ul>
+                </div>
+                <!-- Column 4: Social Media -->
+                <div>
+                    <h5 class="sub-heading">Connect</h5>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">FB</a>
+                        <a href="#" aria-label="Twitter">TW</a>
+                        <a href="#" aria-label="Instagram">IG</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Elite Academy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+
+            // Function to toggle the menu visibility
+            const toggleMenu = () => {
+                menu.classList.toggle('hidden');
+            };
+
+            button.addEventListener('click', toggleMenu);
+
+            // Close menu when a link is clicked (optional, but good for UX)
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!menu.classList.contains('hidden')) {
+                        menu.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
